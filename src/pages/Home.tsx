@@ -63,7 +63,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between px-[3vw] pb-[3vh] pt-[15vh]">
         <div className="flex items-start justify-between gap-6">
           <div className="max-w-[24rem]">
-            <FadeUp delay={0.9} className="label mb-4 text-concrete">( Creative &amp; digital design agency )</FadeUp>
+            <FadeUp delay={0.9} className="label mb-4 text-concrete">&nbsp;</FadeUp>
             <Split
               text="Brands, websites and 3D experiences — designed to be seen, built to be remembered."
               className="text-[clamp(1rem,1.25vw,1.3rem)] font-medium leading-snug text-bone"
@@ -72,15 +72,14 @@ function Hero() {
             />
           </div>
           <FadeUp delay={1.2} className="label hidden text-right text-concrete sm:block">
-            <div className="text-bone">London / Worldwide</div>
-            <div>Est. 2019 — Index 07 projects</div>
+            <div className="text-bone">&nbsp;</div>
+            <div>&nbsp;</div>
           </FadeUp>
         </div>
 
         <div className="flex items-end justify-between">
           <FadeUp delay={1.4} className="label flex items-center gap-3 text-concrete">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bone opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-bone" /></span>
-            Booking Q3 2026
+            &nbsp;
           </FadeUp>
           <FadeUp delay={1.5} className="label hidden flex-col items-center gap-3 text-concrete md:flex">
             Scroll
@@ -146,7 +145,7 @@ function Interlude() {
           <span className="pr-[3vw]">3D</span>
           <span className="outline-text pr-[3vw]">Brand</span>
         </motion.div>
-        <div className="label absolute bottom-[4vh] left-[3vw] z-10 text-bone mix-blend-difference">Showreel — 2026 / 00:08</div>
+        <div className="label absolute bottom-[4vh] left-[3vw] z-10 text-bone mix-blend-difference">&nbsp;</div>
       </div>
     </section>
   );
@@ -371,8 +370,8 @@ function Process() {
   return (
     <section ref={root} className="relative overflow-hidden bg-obsidian lg:h-[100svh]">
       <div className="absolute inset-x-[3vw] top-[11vh] z-10 hidden items-end justify-between lg:flex">
-        <SectionLabel n="04">Method</SectionLabel>
-        <div className="label text-concrete">Scroll → five stages from idea to impact</div>
+        <span className="label" aria-hidden="true">&nbsp;</span>
+        <div className="label text-concrete">&nbsp;</div>
       </div>
       <div ref={track} className="flex flex-col gap-16 px-[3vw] py-[14vh] lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-0 lg:py-0 lg:pl-[3vw] lg:pr-[10vw]">
         <div className="shrink-0 lg:w-[46vw] lg:pr-[4vw]">
