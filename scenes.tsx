@@ -1,0 +1,203 @@
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer, Sparkles, useGLTF, OrbitControls, MeshDistortMaterial, Float, useAnimations } from "@react-three/drei";
+import * as THREE from "three";
+import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { models } from "../lib/assets";
+
+export const hasWebGL = () => {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+};
+
+class Boundary extends Component<{ fallback: ReactNode; children: ReactNode }, { err: boolean }> {
+  state = { err: false };
+  static getDerivedStateFromError() { return { err: true }; }
+  componentDidCatch() {}
+  render() { return this.state.err ? this.props.fallback : this.props.children; }
+}
+
+/** Canvas with a static fallback for devices that cannot do WebGL */
+export function SafeCanvas({ fallback, children, camera, className = "" }: { fallback: ReactNode; children: ReactNode; camera?: { position: [number, number, number]; fov: number }; className?: string }) {
+  const ok = useMemo(hasWebGL, []);
+  if (!ok) return <>{fallback}</>;
+  return (
+    <Boundary fallback={fallback}>
+      <Canvas
+        className={className}
+        dpr={[1, 1.75]}
+        camera={camera ?? { position: [0, 0, 7], fov: 35 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}
+      >
+        <Suspense fallback={null}>{children}</Suspense>
+      </Canvas>
+    </Boundary>
+  );
+}
+
+/** Procedural studio lighting — no network HDRs needed */
+export function StudioEnv() {
+  return (
+    <Environment resolution={256} frames={1}>
+      <color attach="background" args={["#020202"]} />
+      <Lightformer form="rect" intensity={7} position={[0, 5, -4]} scale={[14, 2.2, 1]} />
+      <Lightformer form="rect" intensity={3.5} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 7, 1]} />
+      <Lightformer form="rect" intensity={5} position={[6, 0.5, 3]} rotation-y={-Math.PI / 2} scale={[1.6, 9, 1]} />
+      <Lightformer form="rect" intensity={2} position={[0, -4, 3]} rotation-x={Math.PI / 2} scale={[10, 3, 1]} />
+      <Lightformer form="ring" intensity={2.2} position={[0, 1, 6]} scale={5} />
+    </Environment>
+  );
+}
+
+export type Variant = "chrome" | "obsidian" | "ceramic" | "wire";
+const makeMat = (v: Variant): THREE.Material => {
+  switch (v) {
+    case "obsidian":
+      return new THREE.MeshPhysicalMaterial({ color: "#0b0b0b", metalness: 0.85, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.3 });
+    case "ceramic":
+      return new THREE.MeshPhysicalMaterial({ color: "#ecebe6", metalness: 0, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.2, envMapIntensity: 1 });
+    case "wire":
+      return new THREE.MeshBasicMaterial({ color: "#f5f5f2", wireframe: true, transparent: true, opacity: 0.55 });
+    default:
+      return new THREE.MeshStandardMaterial({ color: "#ffffff", metalness: 1, roughness: 0.1, envMapIntensity: 1.4 });
+  }
+};
+
+export function Model({ url, variant = "chrome", height = 3, play = false, rotationY = 0 }: { url: string; variant?: Variant; height?: number; play?: boolean; rotationY?: number }) {
+  const gltf = useGLTF(url);
+  const group = useRef<THREE.Group>(null);
+  const mat = useMemo(() => makeMat(variant), [variant]);
+  const { obj, scale, center } = useMemo(() => {
+    const c = cloneSkinned(gltf.scene) as THREE.Object3D;
+    c.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        m.material = mat;
+        m.castShadow = false;
+        m.frustumCulled = false;
+      }
+    });
+    const box = new THREE.Box3().setFromObject(c);
+    const size = box.getSize(new THREE.Vector3());
+    const ctr = box.getCenter(new THREE.Vector3());
+    return { obj: c, scale: height / Math.max(size.y, size.x * 0.8), center: ctr };
+  }, [gltf, mat, height]);
+  const { actions, names } = useAnimations(gltf.animations, group);
+  useEffect(() => {
+    if (play && names[0]) actions[names[0]]?.reset().play();
+    return () => { if (names[0]) actions[names[0]]?.stop(); };
+  }, [actions, names, play]);
+  return (
+    <group ref={group} rotation-y={rotationY}>
+      <group scale={scale}>
+        <primitive object={obj} position={[-center.x, -center.y, -center.z]} />
+      </group>
+    </group>
+  );
+}
+
+const mouse = { x: 0, y: 0 };
+if (typeof window !== "undefined") {
+  window.addEventListener("pointermove", (e) => {
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
+  });
+}
+
+/* ------------------------------ HERO ------------------------------ */
+function HeroBust() {
+  const g = useRef<THREE.Group>(null);
+  const { viewport } = useThree();
+  const fit = THREE.MathUtils.clamp(viewport.width / 5.2, 0.5, 1);
+  const ring = useRef<THREE.Mesh>(null);
+  const ring2 = useRef<THREE.Mesh>(null);
+  useFrame((s, dt) => {
+    if (!g.current) return;
+    const t = s.clock.elapsedTime;
+    const scroll = window.scrollY / window.innerHeight;
+    const ty = mouse.x * 0.55 + Math.sin(t * 0.35) * 0.18 + scroll * 1.4;
+    const tx = -mouse.y * 0.18 + scroll * 0.15;
+    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, ty, 3, dt);
+    g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, tx, 3, dt);
+    g.current.position.y = THREE.MathUtils.damp(g.current.position.y, (fit < 1 ? 0.35 : -0.15) - scroll * 0.6, 3, dt);
+    if (ring.current) { ring.current.rotation.z = t * 0.08; ring.current.rotation.x = 1.15 + Math.sin(t * 0.2) * 0.1 + mouse.y * 0.2; }
+    if (ring2.current) { ring2.current.rotation.z = -t * 0.05; ring2.current.rotation.y = mouse.x * 0.3 + 0.35; }
+  });
+  return (
+    <>
+      <group ref={g} scale={fit}>
+        <Model url={models.bust} variant="chrome" height={3.5} rotationY={Math.PI} />
+      </group>
+      <mesh ref={ring} position={[0, 0, -0.5]}>
+        <torusGeometry args={[3.1, 0.006, 8, 200]} />
+        <meshBasicMaterial color="#f5f5f2" transparent opacity={0.45} />
+      </mesh>
+      <mesh ref={ring2} position={[0, 0, -0.8]}>
+        <icosahedronGeometry args={[3.7, 1]} />
+        <meshBasicMaterial color="#f5f5f2" wireframe transparent opacity={0.07} />
+      </mesh>
+      <Sparkles count={70} scale={[9, 5, 3]} size={2.2} speed={0.25} opacity={0.6} color="#ffffff" />
+    </>
+  );
+}
+
+export function HeroScene({ fallback }: { fallback: ReactNode }) {
+  return (
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0, 7.2], fov: 35 }}>
+      <StudioEnv />
+      <HeroBust />
+    </SafeCanvas>
+  );
+}
+
+/* ------------------------- LIQUID CHROME BLOB ------------------------- */
+function Blob({ strong }: { strong?: boolean }) {
+  const mesh = useRef<THREE.Mesh>(null);
+  const mat = useRef<{ distort: number; speed: number } | null>(null);
+  useFrame((_, dt) => {
+    if (!mesh.current || !mat.current) return;
+    const len = Math.min(1, Math.hypot(mouse.x, mouse.y));
+    mat.current.distort = THREE.MathUtils.damp(mat.current.distort, 0.32 + len * (strong ? 0.5 : 0.35), 2.5, dt);
+    mat.current.speed = 1.2 + len * 2.2;
+    mesh.current.rotation.y += dt * 0.15;
+    mesh.current.position.x = THREE.MathUtils.damp(mesh.current.position.x, mouse.x * 0.7, 2, dt);
+    mesh.current.position.y = THREE.MathUtils.damp(mesh.current.position.y, mouse.y * 0.4, 2, dt);
+  });
+  return (
+    <Float speed={1.4} rotationIntensity={0.4} floatIntensity={0.6}>
+      <mesh ref={mesh}>
+        <icosahedronGeometry args={[1.7, 64]} />
+        <MeshDistortMaterial ref={mat as never} color="#ffffff" metalness={1} roughness={0.04} distort={0.4} speed={1.5} envMapIntensity={1.6} />
+      </mesh>
+    </Float>
+  );
+}
+export function ChromeBlob({ fallback, strong }: { fallback: ReactNode; strong?: boolean }) {
+  return (
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0, 6], fov: 38 }}>
+      <StudioEnv />
+      <Blob strong={strong} />
+    </SafeCanvas>
+  );
+}
+
+/* ----------------------- STUDIO MODEL INSTALLATION ----------------------- */
+export function ModelStage({ id, variant, fallback }: { id: keyof typeof models; variant: Variant; fallback: ReactNode }) {
+  return (
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0.2, 6.4], fov: 34 }}>
+      <StudioEnv />
+      <Float speed={1.2} rotationIntensity={0.05} floatIntensity={0.35}>
+        <Model key={id} url={models[id]} variant={variant} height={id === "horse" ? 2.6 : 3.4} play={id === "horse"} rotationY={id === "horse" ? -0.5 : 0} />
+      </Float>
+      <Sparkles count={40} scale={[8, 5, 4]} size={1.8} speed={0.2} opacity={0.5} />
+      <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={1.4} minPolarAngle={Math.PI * 0.35} maxPolarAngle={Math.PI * 0.65} />
+    </SafeCanvas>
+  );
+}
+
+useGLTF.preload(models.bust);
