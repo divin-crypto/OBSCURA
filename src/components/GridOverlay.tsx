@@ -42,7 +42,7 @@ export default function GridOverlay() {
                 />
               ))}
             </div>
-            <div className="label absolute bottom-4 left-1/2 -translate-x-1/2 text-bone/70">12-column grid — press G to hide</div>
+            
           </motion.div>
         )}
       </AnimatePresence>
@@ -53,7 +53,6 @@ export default function GridOverlay() {
         title="Toggle layout grid — G"
         className="label fixed left-[1.1vw] top-1/2 z-[85] hidden -translate-y-1/2 text-concrete transition-colors [writing-mode:vertical-rl] hover:text-bone md:block"
       >
-        Grid — G
       </button>
     </>
   );

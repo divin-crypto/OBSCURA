@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link, useRouter } from "../lib/router";
 import { PROJECTS, PROCESS, SERVICES, CLIENTS, type Project } from "../lib/data";
 import { img, vid } from "../lib/assets";
-import { Arrow, FadeUp, KineticWord, Magnetic, Marquee, Picture, ScrollWords, SectionLabel, Split, Video } from "../components/ui";
+import { Arrow, FadeUp, KineticWord, Magnetic, Marquee, Picture, ScrollWords,  Split, Video } from "../components/ui";
 import { ChromeBlob, HeroScene } from "../three/scenes";
 import { ArchiveCarousel } from "../components/DragCarousel";
 import CrossoverText from "../components/CrossoverText";
@@ -63,7 +63,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between px-[3vw] pb-[3vh] pt-[15vh]">
         <div className="flex items-start justify-between gap-6">
           <div className="max-w-[24rem]">
-            <FadeUp delay={0.9} className="label mb-4 text-concrete">&nbsp;</FadeUp>
+            
             <Split
               text="Brands, websites and 3D experiences — designed to be seen, built to be remembered."
               className="text-[clamp(1rem,1.25vw,1.3rem)] font-medium leading-snug text-bone"
@@ -71,23 +71,15 @@ function Hero() {
               stagger={0.02}
             />
           </div>
-          <FadeUp delay={1.2} className="label hidden text-right text-concrete sm:block">
-            <div className="text-bone">&nbsp;</div>
-            <div>&nbsp;</div>
-          </FadeUp>
         </div>
 
         <div className="flex items-end justify-between">
-          <FadeUp delay={1.4} className="label flex items-center gap-3 text-concrete">
-            &nbsp;
-          </FadeUp>
           <FadeUp delay={1.5} className="label hidden flex-col items-center gap-3 text-concrete md:flex">
-            Scroll
             <span className="relative block h-12 w-px overflow-hidden bg-white/20">
               <motion.span className="absolute inset-x-0 top-0 h-1/2 bg-bone" animate={{ y: ["-100%", "200%"] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }} />
             </span>
           </FadeUp>
-          <FadeUp delay={1.6} className="label text-right text-concrete">Drag the sculpture ↔</FadeUp>
+          
         </div>
       </div>
     </section>
@@ -98,7 +90,7 @@ function Hero() {
 function Intro() {
   return (
     <section className="relative px-[3vw] py-[18vh]">
-      <SectionLabel n="01">Introduction</SectionLabel>
+      
       <ScrollWords
         className="mt-[6vh] max-w-[92%] text-[clamp(2rem,5.2vw,6.2rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-bone"
         text="We don't just build websites. We create digital experiences — identities, interfaces and 3D worlds designed to be seen, and engineered to be remembered."
@@ -145,7 +137,7 @@ function Interlude() {
           <span className="pr-[3vw]">3D</span>
           <span className="outline-text pr-[3vw]">Brand</span>
         </motion.div>
-        <div className="label absolute bottom-[4vh] left-[3vw] z-10 text-bone mix-blend-difference">&nbsp;</div>
+        
       </div>
     </section>
   );
@@ -252,7 +244,7 @@ function FeaturedWork() {
     <section>
       <div className="flex flex-col justify-between gap-6 px-[3vw] pb-[8vh] pt-[14vh] md:flex-row md:items-end">
         <div>
-          <SectionLabel n="02">Selected work</SectionLabel>
+          
           <Split text="Proof, not promises." as="h2" className="display mt-6 text-[clamp(3rem,9vw,10rem)]" />
         </div>
         <FadeUp>
@@ -275,9 +267,9 @@ function Chrome() {
         <ChromeBlob fallback={<div className="absolute inset-0 grid place-items-center"><img src={img.tex1} alt="" className="bw h-[70%] rounded-full object-cover" /></div>} />
       </div>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-bone mix-blend-difference">
-        <div className="label mb-6">( Interlude — touch the metal )</div>
+        
         <KineticWord text="REMEMBERED" className="display flex text-[17.5vw]" />
-        <div className="label mt-8 max-w-xs text-center normal-case tracking-normal text-[13px] leading-relaxed">Attention is easy to borrow. Memory has to be earned.</div>
+        
       </div>
     </section>
   );
@@ -298,7 +290,7 @@ function ServicesPreview() {
     >
       <div className="mb-[8vh] flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <SectionLabel n="03">Capabilities</SectionLabel>
+          
           <Split text="What you can hire us to do." as="h2" className="display mt-6 max-w-5xl text-[clamp(2.8rem,7.5vw,8.5rem)]" />
         </div>
         <FadeUp><Link to="/services" className="label link-underline inline-flex items-center gap-2">All services <Arrow /></Link></FadeUp>
@@ -370,8 +362,7 @@ function Process() {
   return (
     <section ref={root} className="relative overflow-hidden bg-obsidian lg:h-[100svh]">
       <div className="absolute inset-x-[3vw] top-[11vh] z-10 hidden items-end justify-between lg:flex">
-        <span className="label" aria-hidden="true">&nbsp;</span>
-        <div className="label text-concrete">&nbsp;</div>
+
       </div>
       <div ref={track} className="flex flex-col gap-16 px-[3vw] py-[14vh] lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-0 lg:py-0 lg:pl-[3vw] lg:pr-[10vw]">
         <div className="shrink-0 lg:w-[46vw] lg:pr-[4vw]">
@@ -384,7 +375,7 @@ function Process() {
               <div className="display outline-text absolute bottom-2 left-4 text-[9rem] leading-none text-bone/90 lg:text-[11rem]">{s.n}</div>
             </div>
             <div className="mt-6 max-w-sm lg:mt-0">
-              <div className="label mb-4 text-concrete">Stage {s.n} / 05</div>
+              
               <h3 className="display text-[clamp(3rem,5.5vw,6rem)]">{s.title}</h3>
               <p className="mt-5 text-[15px] leading-relaxed text-bone/70">{s.text}</p>
             </div>
@@ -400,7 +391,7 @@ function Process() {
 function Clients() {
   return (
     <section className="border-y border-white/10 py-[7vh]" aria-label="Clients">
-      <div className="label mb-6 px-[3vw] text-concrete">Trusted by brands, founders and artists</div>
+      
       <Marquee items={CLIENTS} className="display text-[clamp(3rem,8vw,9rem)] text-bone" itemClass="outline-text" speed={60} />
       <Marquee items={[...CLIENTS].reverse()} className="display mt-2 text-[clamp(3rem,8vw,9rem)] text-bone" reverse speed={70} />
     </section>

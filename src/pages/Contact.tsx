@@ -45,7 +45,7 @@ export default function Contact() {
           <ChromeBlob strong fallback={<img src={img.tex1} alt="" className="bw absolute inset-0 h-full w-full object-cover opacity-50" />} />
         </div>
         <div className="relative">
-          <FadeUp delay={0.5} className="label mb-6 text-concrete">( Start a project )</FadeUp>
+          
           <h1 className="display text-[clamp(4.2rem,16.5vw,20rem)] leading-[0.84] mix-blend-difference">
             <Split text="Let's make" as="span" className="block" delay={0.4} stagger={0.08} />
             <Split text="something" as="span" className="block outline-text" delay={0.55} stagger={0.08} />

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { img } from "../lib/assets";
-import { FadeUp, Split } from "./ui";
+import {  Split } from "./ui";
 import { reducedMotion } from "../lib/lenis";
 
 /** Layered photo composition that shifts depth with the cursor */
@@ -29,16 +29,15 @@ export function DepthStack() {
   const l1 = layer(14);
   const l2 = layer(30, 2);
   const l3 = layer(52, -3);
-  const l4 = layer(70);
 
   return (
     <section className="overflow-hidden px-[3vw] py-[12vh]">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <FadeUp className="label text-concrete">( Studio life )</FadeUp>
+          
           <Split text="Layers of the everyday." as="h2" className="display mt-6 text-[clamp(2.6rem,6.5vw,7.5rem)]" />
         </div>
-        <FadeUp className="label max-w-[14rem] text-concrete">Move your cursor — the studio shifts in depth.</FadeUp>
+        
       </div>
       <div
         ref={ref}
@@ -56,11 +55,8 @@ export function DepthStack() {
         </motion.div>
         <motion.figure style={l3} className="absolute -bottom-[6%] -left-[3%] hidden w-[30%] bg-bone p-3 shadow-2xl sm:block">
           <img src={img.studio3} alt="The studio — detail" loading="lazy" draggable={false} className="bw aspect-[4/5] w-full object-cover" />
-          <figcaption className="label pt-2 text-obsidian">London — 2026</figcaption>
+          
         </motion.figure>
-        <motion.div style={l4} className="label absolute left-[6%] top-[8%] border border-bone/40 bg-obsidian/60 px-4 py-2 text-bone backdrop-blur">
-          51.5265° N · 0.0786° W
-        </motion.div>
       </div>
     </section>
   );

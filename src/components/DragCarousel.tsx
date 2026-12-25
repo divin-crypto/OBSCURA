@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useInView } from "motion/react";
 import { Link } from "../lib/router";
 import { PROJECTS } from "../lib/data";
-import { Arrow, FadeUp, Picture, Split } from "./ui";
+import { Arrow,  Picture, Split } from "./ui";
 import RotatingBadge from "./RotatingBadge";
 import { reducedMotion } from "../lib/lenis";
 
@@ -146,7 +146,7 @@ export function ArchiveCarousel() {
     <section className="relative overflow-hidden border-y border-white/10 py-[12vh]">
       <div className="mb-[7vh] flex items-end justify-between gap-6 px-[3vw]">
         <div>
-          <span className="label block" aria-hidden="true">&nbsp;</span>
+          
           <Split text="Keep moving." as="h2" className="display mt-6 text-[clamp(3rem,8vw,9rem)]" />
         </div>
         <div className="hidden md:block">
@@ -169,9 +169,7 @@ export function ArchiveCarousel() {
         </Link>
       ))} />
       </div>
-      <FadeUp className="label mt-[6vh] px-[3vw] text-concrete">
-        &nbsp;
-      </FadeUp>
+
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import { useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { img } from "../lib/assets";
-import { FadeUp, Split } from "./ui";
+import {  Split } from "./ui";
 import { reducedMotion } from "../lib/lenis";
 
 const IMGS = [img.tex2, img.arch5, img.port6, img.studio2, img.arch3, img.tex5, img.port1, img.studio4];
@@ -32,11 +32,8 @@ export function ArchiveTrail() {
   return (
     <section ref={ref} onMouseMove={spawn} data-cursor="Reveal" className="relative hidden h-[72svh] overflow-hidden border-t border-white/10 md:block">
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[3vw] text-center">
-        <div className="label mb-6 text-concrete">( The private archive )</div>
+        
         <Split text="Move to reveal." as="h2" className="display text-[clamp(3rem,9vw,10rem)]" />
-        <FadeUp className="label mt-6 max-w-xs leading-relaxed text-concrete">
-          Frames from campaigns, trips and late nights — 84 images, mostly unseen.
-        </FadeUp>
       </div>
       <AnimatePresence>
         {items.map((t) => (

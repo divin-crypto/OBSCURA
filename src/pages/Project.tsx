@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Link, useRouter } from "../lib/router";
 import { PROJECTS, getProject } from "../lib/data";
-import { Arrow, FadeUp, KineticWord, Marquee, Picture, ScrollWords, SectionLabel, Split, Video } from "../components/ui";
+import { Arrow, FadeUp, KineticWord, Marquee, Picture, ScrollWords,  Split, Video } from "../components/ui";
 import { PhotoStack } from "../components/PhotoStack";
 
 export default function Project({ slug }: { slug: string }) {
@@ -45,7 +45,7 @@ export default function Project({ slug }: { slug: string }) {
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-obsidian/50" />
         <div className="absolute inset-x-[3vw] bottom-[4vh] top-[15vh] flex flex-col justify-between">
           <div className="label flex justify-between text-bone">
-            <FadeUp delay={0.6}>Case study — {String(idx + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</FadeUp>
+            
             <FadeUp delay={0.7}>{p.category} · {p.year}</FadeUp>
           </div>
           <div>
@@ -74,11 +74,11 @@ export default function Project({ slug }: { slug: string }) {
         </div>
 
         <div className="mt-[12vh] grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-3"><SectionLabel n="01">Objective</SectionLabel></div>
+          <div className="md:col-span-3"></div>
           <ScrollWords text={p.objective} className="text-[clamp(1.5rem,3vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.03em] md:col-span-9" />
         </div>
         <div className="mt-[14vh] grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-3"><SectionLabel n="02">Approach</SectionLabel></div>
+          <div className="md:col-span-3"></div>
           <FadeUp className="max-w-2xl text-[clamp(1rem,1.3vw,1.3rem)] leading-relaxed text-bone/75 md:col-span-6 md:col-start-5">{p.approach}</FadeUp>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function Project({ slug }: { slug: string }) {
         <section className="px-[3vw] pb-[8vh]">
           <div className="relative aspect-video w-full overflow-hidden" data-cursor="Play">
             <Video src={p.video} />
-            <div className="label absolute bottom-4 left-4 text-bone mix-blend-difference">Motion study — {p.name}</div>
+            
           </div>
         </section>
       )}
@@ -100,7 +100,7 @@ export default function Project({ slug }: { slug: string }) {
           <Picture src={g2} aspect="4/5" className="md:col-span-5" parallax={6} />
           <div className="md:col-span-6 md:col-start-7 md:mt-[22vh]">
             <Picture src={g3} aspect="1/1" className="w-full" parallax={6} />
-            <p className="label mt-4 max-w-xs text-concrete">Fig. 02 — Detail study. Light, material and rhythm explored before any screen was designed.</p>
+            
           </div>
         </div>
         <Picture src={g4} aspect="21/9" className="w-full" parallax={10} />
@@ -112,7 +112,7 @@ export default function Project({ slug }: { slug: string }) {
 
       {/* RESULTS — inverted editorial section */}
       <section className="bg-bone px-[3vw] py-[14vh] text-obsidian">
-        <SectionLabel n="03">Impact</SectionLabel>
+        
         <div className="mt-[8vh] grid gap-10 md:grid-cols-3">
           {p.results.map((r, i) => (
             <FadeUp key={r.label} delay={i * 0.1} className="border-t border-obsidian/30 pt-6">
@@ -129,7 +129,7 @@ export default function Project({ slug }: { slug: string }) {
 
       {/* CREDITS */}
       <section className="px-[3vw] py-[12vh]">
-        <SectionLabel n="04">Credits</SectionLabel>
+        
         <ul className="mt-8 border-t border-white/15">
           {p.credits.map((c) => (
             <li key={c.role} className="flex items-baseline justify-between border-b border-white/15 py-5">
@@ -145,7 +145,7 @@ export default function Project({ slug }: { slug: string }) {
         <img src={next.cover} alt="" loading="lazy" className="bw absolute inset-0 h-full w-full object-cover opacity-50 transition-all duration-[1.4s] group-hover:scale-105 group-hover:opacity-80" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian" />
         <div className="relative flex h-full flex-col items-center justify-center text-center">
-          <div className="label mb-4 text-bone">Next project — {String(((idx + 1) % PROJECTS.length) + 1).padStart(2, "0")}</div>
+          
           <KineticWord text={next.name} className="display flex flex-wrap justify-center text-[clamp(4rem,16vw,20rem)]" amp={90} />
           <div className="label mt-8 flex items-center gap-2 text-bone">{next.client} <Arrow /></div>
         </div>

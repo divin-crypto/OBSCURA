@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FadeUp, Split } from "./ui";
+import {  Split } from "./ui";
 
 function nextWindow() {
   const now = new Date();
@@ -30,7 +30,7 @@ export function BookingCountdown() {
 
   return (
     <section className="border-t border-white/15 px-[3vw] py-[12vh]">
-      <FadeUp className="label text-concrete">( Availability — next project window )</FadeUp>
+      
       <div className="mt-6 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
         <Split text={`${label} opens in`} as="h2" className="display text-[clamp(2.6rem,7vw,8rem)]" />
         <div className="grid grid-cols-4 gap-[2vw]" role="timer" aria-label={`Countdown to the ${label} project window`}>
