@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Link } from "../lib/router";
 import { CATEGORIES, PROJECTS, type Category, type Project } from "../lib/data";
 import { Arrow, FadeUp, Marquee, Picture, Split } from "../components/ui";
+import { ArchiveTrail } from "../components/ImageTrail";
+import { ArcCarousel } from "../components/ArcCarousel";
 
 const SPANS = [
   "md:col-span-7",
@@ -126,9 +128,12 @@ export default function Work() {
         {items.length === 0 && <div className="label py-24 text-center text-concrete">No projects in this category yet.</div>}
       </section>
 
+      <ArcCarousel />
+
       <section className="border-y border-white/10 py-[5vh]">
         <Marquee items={["Web", "Brand", "3D & Interactive", "Motion", "Campaign", "UI/UX"]} className="display text-[clamp(3rem,9vw,10rem)]" itemClass="outline-text" speed={50} />
       </section>
+      <ArchiveTrail />
       <div className="px-[3vw] py-[10vh] text-center">
         <p className="mx-auto max-w-lg text-[15px] text-bone/60">Selected projects only. Many more live behind NDAs — ask us for the private reel.</p>
         <Link to="/contact" className="label link-underline mt-6 inline-flex items-center gap-2">Request the private reel <Arrow /></Link>

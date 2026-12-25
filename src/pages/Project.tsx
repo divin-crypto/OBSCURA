@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Link, useRouter } from "../lib/router";
 import { PROJECTS, getProject } from "../lib/data";
 import { Arrow, FadeUp, KineticWord, Marquee, Picture, ScrollWords, SectionLabel, Split, Video } from "../components/ui";
+import { PhotoStack } from "../components/PhotoStack";
 
 export default function Project({ slug }: { slug: string }) {
   const p = getProject(slug);
@@ -106,6 +107,8 @@ export default function Project({ slug }: { slug: string }) {
       </section>
 
       <Marquee items={[p.name, p.client, p.year, p.category]} className="display my-[8vh] text-[clamp(3rem,9vw,10rem)]" itemClass="outline-text" speed={45} />
+
+      <PhotoStack p={p} />
 
       {/* RESULTS — inverted editorial section */}
       <section className="bg-bone px-[3vw] py-[14vh] text-obsidian">

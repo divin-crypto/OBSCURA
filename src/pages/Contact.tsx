@@ -4,6 +4,8 @@ import { STUDIO } from "../lib/data";
 import { img } from "../lib/assets";
 import { Arrow, FadeUp, Magnetic, Split } from "../components/ui";
 import { ChromeBlob } from "../three/scenes";
+import { BookingCountdown } from "../components/Countdown";
+import { DepthStack } from "../components/DepthStack";
 
 const TYPES = ["Brand identity", "Website", "3D & interactive", "Motion & film", "UI/UX", "Campaign", "Creative direction", "Not sure yet"];
 const BUDGETS = ["< £10k", "£10–25k", "£25–50k", "£50–100k", "£100k+"];
@@ -124,6 +126,10 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <DepthStack />
+
+      <BookingCountdown />
     </main>
   );
 }

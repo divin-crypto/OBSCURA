@@ -4,6 +4,7 @@ import { Link } from "../lib/router";
 import { SERVICES } from "../lib/data";
 import { vid } from "../lib/assets";
 import { Arrow, FadeUp, Marquee, Picture, SectionLabel, Split, Video } from "../components/ui";
+import { Engagements } from "../components/StackingCards";
 
 const CLIENT_TYPES = [
   { t: "Startups & scale-ups", d: "Launch identity, product site and pitch visuals in weeks — then grow the system with you.", n: "A" },
@@ -99,6 +100,8 @@ export default function Services() {
           ))}
         </div>
       </section>
+
+      <Engagements />
 
       <section className="py-[10vh]">
         <div className="label mb-6 px-[3vw] text-concrete">Our toolbox</div>

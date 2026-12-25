@@ -7,6 +7,10 @@ import { PROJECTS, PROCESS, SERVICES, CLIENTS, type Project } from "../lib/data"
 import { img, vid } from "../lib/assets";
 import { Arrow, FadeUp, KineticWord, Magnetic, Marquee, Picture, ScrollWords, SectionLabel, Split, Video } from "../components/ui";
 import { ChromeBlob, HeroScene } from "../three/scenes";
+import { ArchiveCarousel } from "../components/DragCarousel";
+import CrossoverText from "../components/CrossoverText";
+import { Fragments } from "../components/FocusTiles";
+import { WordStream } from "../components/WordStream";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -411,10 +415,14 @@ export default function Home() {
       <Intro />
       <Interlude />
       <FeaturedWork />
+      <CrossoverText />
       <Chrome />
       <ServicesPreview />
       <Process />
+      <ArchiveCarousel />
       <Clients />
+      <Fragments />
+      <WordStream />
       <div className="px-[3vw] pt-[10vh] text-center">
         <Magnetic><Link to="/work" className="label inline-flex rounded-full border border-white/40 px-8 py-4 transition-colors hover:bg-bone hover:text-obsidian">Explore all work →</Link></Magnetic>
       </div>
