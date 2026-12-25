@@ -249,6 +249,32 @@ export function LiquidMetal({ fallback }: { fallback: ReactNode }) {
   );
 }
 
+/* ------------------------- CHROME FIGURE (CONTACT) ------------------------- */
+function FigureRig() {
+  const g = useRef<THREE.Group>(null);
+  useFrame((s, dt) => {
+    if (!g.current) return;
+    const t = s.clock.elapsedTime;
+    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, mouse.x * 0.6 + Math.sin(t * 0.4) * 0.2, 3, dt);
+  });
+  return (
+    <group ref={g}>
+      <Model url={models.soldier} variant="chrome" height={3.4} play />
+    </group>
+  );
+}
+export function FigureStage({ fallback }: { fallback: ReactNode }) {
+  return (
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0.6, 11], fov: 30 }}>
+      <StudioEnv />
+      <Float speed={1.2} rotationIntensity={0.05} floatIntensity={0.35}>
+        <FigureRig />
+      </Float>
+      <Sparkles count={40} scale={[8, 5, 4]} size={1.8} speed={0.2} opacity={0.5} />
+    </SafeCanvas>
+  );
+}
+
 /* ----------------------- STUDIO MODEL INSTALLATION ----------------------- */
 export function ModelStage({ id, variant, fallback }: { id: keyof typeof models; variant: Variant; fallback: ReactNode }) {
   return (
