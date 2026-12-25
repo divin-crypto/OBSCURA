@@ -3,6 +3,8 @@ import { RouterProvider, useRouter } from "./lib/router";
 import { initLenis } from "./lib/lenis";
 import { Footer, Nav, ScrollProgress } from "./components/Layout";
 import Cursor from "./components/Cursor";
+import GridOverlay from "./components/GridOverlay";
+import BackToTop from "./components/BackToTop";
 import Home from "./pages/Home";
 import Work from "./pages/Work";
 import Project from "./pages/Project";
@@ -40,6 +42,8 @@ export default function App() {
         <ScrollProgress />
         <div id="main" tabIndex={-1} className="outline-none"><Pages /></div>
         <Cursor />
+        <GridOverlay />
+        <BackToTop />
       </div>
     </RouterProvider>
   );

@@ -4,6 +4,7 @@ import { TEAM, STUDIO } from "../lib/data";
 import { img, models } from "../lib/assets";
 import { Arrow, FadeUp, KineticWord, Marquee, Picture, ScrollWords, SectionLabel, Split } from "../components/ui";
 import { ModelStage, type Variant } from "../three/scenes";
+import { NumbersBand } from "../components/Odometer";
 
 const SCULPTURES: { id: keyof typeof models; name: string; note: string; variant: Variant }[] = [
   { id: "bust", name: "The Bust", note: "Study in reflection", variant: "chrome" },
@@ -98,6 +99,8 @@ export default function Studio() {
       </section>
 
       <Installation />
+
+      <NumbersBand />
 
       <section className="bg-bone px-[3vw] py-[14vh] text-obsidian">
         <SectionLabel n="03">Principles</SectionLabel>
