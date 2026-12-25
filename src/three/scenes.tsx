@@ -180,6 +180,75 @@ export function ChromeBlob({ fallback, strong }: { fallback: ReactNode; strong?:
   );
 }
 
+/* ------------------------ LIQUID METAL BACKDROP ------------------------ */
+const liquidVert = `varying vec2 vUv;
+void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const liquidFrag = `precision highp float;
+varying vec2 vUv;
+uniform float uTime;
+uniform vec2 uMouse;
+uniform vec2 uRes;
+vec2 warp(vec2 p, float t){
+  for (int i = 0; i < 3; i++) {
+    p += 0.55 * vec2(sin(p.y * 1.7 + t * 0.7), cos(p.x * 1.3 - t * 0.6));
+  }
+  return p;
+}
+void main(){
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 p = (vUv - 0.5) * vec2(aspect, 1.0) * 2.2;
+  vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0) * 2.2;
+  float d = length(p - m);
+  p += (p - m) * exp(-d * 2.2) * 0.45; // cursor pushes the metal
+  vec2 q = warp(p, uTime * 0.12);
+  float f = sin(q.x * 2.0 + q.y * 1.5) * 0.5 + 0.5;
+  float g = sin((q.x - q.y) * 3.0 - uTime * 0.2) * 0.5 + 0.5;
+  float v = mix(f, g, 0.5);
+  float ridge = pow(1.0 - abs(v * 2.0 - 1.0), 7.0); // sharp chrome highlights
+  vec3 col = vec3(0.02) + vec3(0.9) * ridge * 0.42 + vec3(0.3) * pow(v, 4.0) * 0.18;
+  col += vec3(0.7) * exp(-d * 3.5) * 0.10; // cursor glint
+  col *= smoothstep(1.25, 0.25, length(vUv - 0.5) * 1.5); // darken the edges
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+function LiquidPlane() {
+  const mat = useRef<THREE.ShaderMaterial>(null);
+  const eased = useRef({ x: 0.5, y: 0.5 });
+  useFrame((state, dt) => {
+    if (!mat.current) return;
+    const u = mat.current.uniforms;
+    eased.current.x = THREE.MathUtils.damp(eased.current.x, mouse.x * 0.5 + 0.5, 4, dt);
+    eased.current.y = THREE.MathUtils.damp(eased.current.y, mouse.y * 0.5 + 0.5, 4, dt);
+    u.uTime.value = state.clock.elapsedTime;
+    u.uMouse.value.set(eased.current.x, eased.current.y);
+    u.uRes.value.set(state.size.width, state.size.height);
+  });
+  return (
+    <mesh frustumCulled={false}>
+      <planeGeometry args={[2, 2]} />
+      <shaderMaterial
+        ref={mat}
+        vertexShader={liquidVert}
+        fragmentShader={liquidFrag}
+        depthWrite={false}
+        uniforms={{
+          uTime: { value: 0 },
+          uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+          uRes: { value: new THREE.Vector2(1, 1) },
+        }}
+      />
+    </mesh>
+  );
+}
+
+export function LiquidMetal({ fallback }: { fallback: ReactNode }) {
+  return (
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0, 6], fov: 35 }}>
+      <LiquidPlane />
+    </SafeCanvas>
+  );
+}
+
 /* ----------------------- STUDIO MODEL INSTALLATION ----------------------- */
 export function ModelStage({ id, variant, fallback }: { id: keyof typeof models; variant: Variant; fallback: ReactNode }) {
   return (

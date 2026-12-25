@@ -149,7 +149,6 @@ export function Nav() {
   }, []);
 
   const section = "/" + (path.split("/")[1] ?? "");
-  const hero = path === "/"; // home desktop: trimmed header
   const links = NAV.filter((n) => ["/work", "/services", "/studio"].includes(n.to));
 
   return (
@@ -160,12 +159,12 @@ export function Nav() {
         animate={{ y: ready ? 0 : -60, opacity: ready ? 1 : 0 }}
         transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        <Link to="/" label="Home" className={`flex items-center gap-3${hero ? " md:hidden" : ""}`} aria-label="Obscura — home" onClick={() => setOpen(false)} data-cursor="Home">
+        <Link to="/" label="Home" className={`flex items-center gap-3 md:hidden`} aria-label="Obscura — home" onClick={() => setOpen(false)} data-cursor="Home">
           <Logo />
           <span className="display hidden pt-0.5 text-xl tracking-wide sm:block">OBSCURA</span>
         </Link>
 
-        <nav aria-label="Main" className={`absolute left-1/2 hidden -translate-x-1/2 gap-10 md:flex${hero ? " md:translate-y-3" : ""}`}>
+        <nav aria-label="Main" className={`absolute left-1/2 hidden -translate-x-1/2 gap-10 md:flex md:translate-y-3`}>
           {links.map((l) => (
             <Link key={l.to} to={l.to} className="link-underline label" data-active={section === l.to}>
               {l.label}
@@ -178,7 +177,7 @@ export function Nav() {
             onClick={() => setSound(toggleSound())}
             aria-pressed={sound}
             aria-label={sound ? "Turn ambient sound off" : "Turn ambient sound on"}
-            className={`label hidden items-center gap-2 sm:flex${hero ? " md:hidden" : ""}`}
+            className={`label hidden items-center gap-2 sm:flex md:hidden`}
           >
             <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
               {[0, 1, 2, 3].map((i) => (
@@ -191,14 +190,14 @@ export function Nav() {
             onClick={() => navigate("/contact")}
             className="label hidden items-center gap-1.5 rounded-full border border-white/70 px-4 py-2 transition-colors hover:bg-white hover:text-black sm:flex"
           >
-            Start a project <span className={hero ? "md:hidden" : undefined}><Arrow /></span>
+            Start a project <span className="md:hidden"><Arrow /></span>
           </button>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`label flex items-center gap-3${hero ? " md:hidden" : ""}`}
+            className={`label flex items-center gap-3 md:hidden`}
           >
             <span>{open ? "Close" : "Menu"}</span>
             <span className="relative block h-3 w-7" aria-hidden="true">
