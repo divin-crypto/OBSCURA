@@ -4,6 +4,7 @@ import { Link } from "../lib/router";
 import { CATEGORIES, PROJECTS, type Category, type Project } from "../lib/data";
 import { Arrow,  Marquee, Picture, Split } from "../components/ui";
 import { ArcCarousel } from "../components/ArcCarousel";
+import { ArchiveTrail } from "../components/ImageTrail";
 
 const SPANS = [
   "md:col-span-7",
@@ -127,6 +128,7 @@ export default function Work() {
         {items.length === 0 && <div className="label py-24 text-center text-concrete">No projects in this category yet.</div>}
       </section>
 
+      <ArchiveTrail />
       <ArcCarousel />
 
       <section className="border-y border-white/10 py-[5vh]">

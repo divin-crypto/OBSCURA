@@ -172,7 +172,7 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-5">
+        <div className="ml-auto flex items-center gap-5">
           <button
             onClick={() => setSound(toggleSound())}
             aria-pressed={sound}
