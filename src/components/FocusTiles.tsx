@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { img } from "../lib/assets";
 import { FadeUp, Picture, Split } from "./ui";
@@ -15,9 +15,27 @@ const ROTS = [-2.2, 1.6, -1.2, 2.0, -1.7, 1.3];
 
 /** Collage where the hovered tile pulls focus and the rest step back */
 export function Fragments() {
-  const [active, setActive] = useState<number | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState<number | null>(0);
+  useEffect(() => {
+    const update = () => {
+      const el = root.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      // focus steps through the tiles as the section scrolls past the viewport centre
+      const p = Math.min(0.999, Math.max(0, (window.innerHeight * 0.5 - r.top) / r.height));
+      setActive(Math.floor(p * TILES.length));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   return (
-    <section className="px-[3vw] py-[14vh]" onMouseLeave={() => setActive(null)}>
+    <section ref={root} className="px-[3vw] py-[14vh]">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           
@@ -30,8 +48,6 @@ export function Fragments() {
           return (
             <FadeUp key={t.cap} delay={i * 0.06}>
               <motion.figure
-                onMouseEnter={() => setActive(i)}
-                data-cursor="Look"
                 className="relative overflow-hidden"
                 animate={{
                   rotate: active === i ? 0 : ROTS[i % ROTS.length] * (dim ? 1.5 : 1),

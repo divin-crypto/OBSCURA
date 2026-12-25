@@ -61,18 +61,6 @@ function Hero() {
 
       {/* editorial overlays */}
       <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between px-[3vw] pb-[3vh] pt-[15vh]">
-        <div className="flex items-start justify-between gap-6">
-          <div className="max-w-[24rem]">
-            
-            <Split
-              text="Brands, websites and 3D experiences — designed to be seen, built to be remembered."
-              className="text-[clamp(1rem,1.25vw,1.3rem)] font-medium leading-snug text-bone"
-              delay={1.0}
-              stagger={0.02}
-            />
-          </div>
-        </div>
-
         <div className="flex items-end justify-between">
           <FadeUp delay={1.5} className="label hidden flex-col items-center gap-3 text-concrete md:flex">
             <span className="relative block h-12 w-px overflow-hidden bg-white/20">

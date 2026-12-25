@@ -1,34 +1,32 @@
 import { useEffect, useRef } from "react";
 import { Link } from "../lib/router";
 import { PROJECTS } from "../lib/data";
-import {   Split } from "./ui";
+import { Split } from "./ui";
 import { reducedMotion } from "../lib/lenis";
 
 const N = PROJECTS.length;
 const STEP = 360 / N;
 const norm = (a: number) => ((a % 360) + 540) % 360 - 180; // → [-180, 180)
 
-/** Projects orbiting on an arc — drag, wheel or arrow keys to spin */
+/** Projects orbiting on an arc — the ring turns as you scroll through the section */
 export function ArcCarousel() {
+  const section = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const origin = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const sec = section.current!;
     const el = box.current!;
     const org = origin.current!;
     const rm = reducedMotion();
     const cards = Array.from(org.children) as HTMLElement[];
     let raf = 0;
-    let angle = 0, target = 0, vel = 0;
+    let angle = 0;
     let Rx = 400, Ry = 300;
-    let hovered = false, down = false;
-    let startX = 0, startTarget = 0, lastX = 0, moved = 0;
 
     const measure = () => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
-      Rx = Math.min(w * 0.4, 620);
-      Ry = h * 0.78;
+      Rx = Math.min(el.clientWidth * 0.4, 620);
+      Ry = el.clientHeight * 0.78;
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -38,7 +36,7 @@ export function ArcCarousel() {
       cards.forEach((c, i) => {
         const a = norm(i * STEP + angle); // degrees from front-center
         const rad = (a * Math.PI) / 180;
-        const front = Math.max(0, Math.cos(rad)); // 1 at front, 0 at sides
+        const front = Math.max(0, Math.cos(rad));
         const x = Math.sin(rad) * Rx;
         const y = Math.cos(rad) * Ry;
         const s = 0.62 + 0.38 * front;
@@ -51,93 +49,35 @@ export function ArcCarousel() {
     };
 
     const tick = () => {
-      if (!down) {
-        if (!rm && !hovered) target -= 0.045; // idle rotation
-        target += vel;
-        vel *= 0.93;
-        if (Math.abs(vel) < 0.08) {
-          const snap = Math.round(target / STEP) * STEP;
-          target += (snap - target) * 0.04; // settle on a project
-        }
-      }
-      angle += (target - angle) * (rm ? 1 : 0.11);
+      // progress 0 → 1 as the section travels through the viewport
+      const r = sec.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      const target = rm ? 0 : p * 540; // one and a half turns per scroll
+      angle += (target - angle) * 0.12;
       render();
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
 
-    const onDown = (e: PointerEvent) => {
-      down = true; moved = 0;
-      startX = e.clientX; startTarget = target; lastX = e.clientX;
-      el.setPointerCapture(e.pointerId);
-    };
-    const onMove = (e: PointerEvent) => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      moved = Math.max(moved, Math.abs(e.clientX - lastX));
-      target = startTarget + dx * 0.28;
-      vel = (e.clientX - lastX) * 0.22;
-      lastX = e.clientX;
-    };
-    const onUp = (e: PointerEvent) => {
-      if (!down) return;
-      down = false;
-      try { el.releasePointerCapture(e.pointerId); } catch { /* noop */ }
-    };
-    const onWheel = (e: WheelEvent) => {
-      // only intercept horizontal gestures — vertical page scroll must work as before
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
-        e.preventDefault();
-        target -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.12;
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") target += STEP;
-      if (e.key === "ArrowRight") target -= STEP;
-    };
-    const onClick = (e: MouseEvent) => {
-      if (moved > 8) { e.preventDefault(); e.stopPropagation(); } // suppress click after drag
-    };
-
-    el.addEventListener("pointerdown", onDown);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerup", onUp);
-    el.addEventListener("pointercancel", onUp);
-    el.addEventListener("pointerenter", () => { hovered = true; });
-    el.addEventListener("pointerleave", () => { hovered = false; });
-    el.addEventListener("wheel", onWheel, { passive: false });
-    el.addEventListener("keydown", onKey);
-    el.addEventListener("click", onClick, true);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      el.removeEventListener("pointerdown", onDown);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerup", onUp);
-      el.removeEventListener("pointercancel", onUp);
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("keydown", onKey);
-      el.removeEventListener("click", onClick, true);
     };
   }, []);
 
   return (
-    <section className="overflow-hidden border-t border-white/10 py-[12vh]">
+    <section ref={section} className="overflow-hidden border-t border-white/10 py-[12vh]">
       <div className="flex flex-col justify-between gap-6 px-[3vw] md:flex-row md:items-end">
         <div>
-          
           <Split text="Everything, in the round." as="h2" className="display mt-6 text-[clamp(2.8rem,7vw,8rem)]" />
         </div>
-        
       </div>
       <div
         ref={box}
-        tabIndex={0}
         role="region"
-        aria-label="Project orbit — drag or use arrow keys to rotate"
-        data-cursor="Drag"
-        className="relative mt-[6vh] h-[72svh] cursor-grab select-none overflow-hidden outline-none active:cursor-grabbing"
-        style={{ touchAction: "pan-y" }}
+        aria-label="Project orbit — turns as you scroll"
+        className="relative mt-[6vh] h-[72svh] select-none overflow-hidden"
       >
         <div ref={origin} className="absolute left-1/2 top-[6%]">
           {PROJECTS.map((p, i) => (
