@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useInView } from "motion/react";
 import { Link } from "../lib/router";
 import { PROJECTS } from "../lib/data";
-import { Arrow, FadeUp, SectionLabel, Split } from "./ui";
+import { Arrow, FadeUp, Picture, SectionLabel, Split } from "./ui";
 import RotatingBadge from "./RotatingBadge";
 import { reducedMotion } from "../lib/lenis";
 
@@ -137,6 +138,10 @@ export function DragCarousel({
 
 /** Home section — infinite drag archive of every project */
 export function ArchiveCarousel() {
+  const wrap = useRef<HTMLDivElement>(null);
+  // Reveal images from this static wrapper — the moving track's transform
+  // prevents per-image in-view detection from ever firing.
+  const inView = useInView(wrap, { once: true, margin: "0px 0px -8% 0px" as never });
   return (
     <section className="relative overflow-hidden border-y border-white/10 py-[12vh]">
       <div className="mb-[7vh] flex items-end justify-between gap-6 px-[3vw]">
@@ -148,16 +153,11 @@ export function ArchiveCarousel() {
           <RotatingBadge />
         </div>
       </div>
+      <div ref={wrap}>
       <DragCarousel items={PROJECTS.map((p, i) => (
         <Link key={p.slug} to={`/work/${p.slug}`} label={p.name} data-cursor="View" className="group block" draggable={false}>
           <div className="relative overflow-hidden">
-            <img
-              src={p.cover}
-              alt={p.name}
-              draggable={false}
-              loading="lazy"
-              className="bw aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
-            />
+            <Picture src={p.cover} alt={p.name} aspect="4/5" className="w-full" parallax={4} visible={inView} imgClassName="transition-transform duration-[1.2s] group-hover:scale-105" />
             <div className="label absolute left-4 top-4 text-bone mix-blend-difference">
               {String(i + 1).padStart(2, "0")} / {p.category}
             </div>
@@ -168,6 +168,7 @@ export function ArchiveCarousel() {
           </div>
         </Link>
       ))} />
+      </div>
       <FadeUp className="label mt-[6vh] px-[3vw] text-concrete">
         Drag ↔ or swipe sideways — infinite loop, momentum and snap. Hover to pause.
       </FadeUp>

@@ -85,8 +85,11 @@ export function ArcCarousel() {
       try { el.releasePointerCapture(e.pointerId); } catch { /* noop */ }
     };
     const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      target -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.12;
+      // only intercept horizontal gestures — vertical page scroll must work as before
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+        e.preventDefault();
+        target -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.12;
+      }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") target += STEP;
