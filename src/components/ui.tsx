@@ -61,14 +61,16 @@ export function FadeUp({
 
 /** Image revealed through a mask with inner parallax */
 export function Picture({
-  src, alt = "", className = "", imgClassName = "", parallax = 10, delay = 0, cursor, aspect, style,
-}: { src: string; alt?: string; className?: string; imgClassName?: string; parallax?: number; delay?: number; cursor?: string; aspect?: string; style?: CSSProperties }) {
+  src, alt = "", className = "", imgClassName = "", parallax = 10, delay = 0, cursor, aspect, style, visible,
+}: { src: string; alt?: string; className?: string; imgClassName?: string; parallax?: number; delay?: number; cursor?: string; aspect?: string; style?: CSSProperties; visible?: boolean }) {
   const wrap = useRef<HTMLDivElement | null>(null);
   const { entered } = useRouter();
   const inView = useInView(wrap, { once: true, margin: "0px 0px -6% 0px" as never });
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [`${-parallax}%`, `${parallax}%`]);
-  const show = entered && inView;
+  // `visible` lets a parent (e.g. a carousel container) trigger the reveal
+  // from outside — useful inside transformed tracks where in-view detection never fires.
+  const show = entered && (visible ?? inView);
   return (
     <motion.div
       ref={wrap}

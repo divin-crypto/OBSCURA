@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { img } from "../lib/assets";
-import { FadeUp, SectionLabel, Split } from "./ui";
+import { FadeUp, Picture, SectionLabel, Split } from "./ui";
 
 const TILES = [
   { src: img.tex1, cap: "Study 01 — Chrome" },
@@ -44,7 +44,7 @@ export function Fragments() {
                 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               >
-                <img src={t.src} alt={t.cap} loading="lazy" draggable={false} className="bw aspect-[4/5] w-full object-cover" />
+                <Picture src={t.src} alt={t.cap} aspect="4/5" className="w-full" parallax={5} />
                 <figcaption className="label absolute bottom-3 left-3 text-bone mix-blend-difference">{t.cap}</figcaption>
               </motion.figure>
             </FadeUp>
