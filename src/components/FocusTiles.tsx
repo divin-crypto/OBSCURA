@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { img } from "../lib/assets";
-import { FadeUp, Picture, SectionLabel, Split } from "./ui";
+import { FadeUp, Picture, Split } from "./ui";
 
 const TILES = [
   { src: img.tex1, cap: "Study 01 — Chrome" },
@@ -20,11 +20,11 @@ export function Fragments() {
     <section className="px-[3vw] py-[14vh]" onMouseLeave={() => setActive(null)}>
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <SectionLabel n="06">Fragments</SectionLabel>
+          <span className="label block" aria-hidden="true">&nbsp;</span>
           <Split text="Studies from the archive." as="h2" className="display mt-6 text-[clamp(2.8rem,7.5vw,8.5rem)]" />
         </div>
         <FadeUp className="label max-w-[16rem] text-concrete">
-          Hover to focus one — the rest step back. Material experiments, light tests and happy accidents.
+          &nbsp;
         </FadeUp>
       </div>
       <div className="mt-[8vh] grid grid-cols-2 gap-[2vw] md:grid-cols-3">
