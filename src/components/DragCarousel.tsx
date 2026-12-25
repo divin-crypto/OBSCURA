@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useInView } from "motion/react";
 import { Link } from "../lib/router";
 import { PROJECTS } from "../lib/data";
@@ -9,47 +9,32 @@ import { reducedMotion } from "../lib/lenis";
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
- * Infinite draggable slider — lerp/damping, momentum, soft snapping,
- * gentle autoplay drift, velocity skew and horizontal trackpad support.
+ * Infinite slider driven by scroll — the track travels with the page,
+ * with lerp damping and seamless looping. No pointer input needed.
  */
 export function DragCarousel({
   items,
   itemClassName = "w-[74vw] sm:w-[46vw] lg:w-[31vw]",
-  ariaLabel = "Draggable carousel",
+  ariaLabel = "Scroll-driven carousel",
 }: { items: ReactNode[]; itemClassName?: string; ariaLabel?: string }) {
   const view = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
-    const v = view.current!;
     const t = track.current!;
     const rm = reducedMotion();
     let raf = 0;
-    let x = 0, target = 0, vel = 0, setW = 0, step = 0;
-    let hovered = false, down = false;
-    let startX = 0, startTarget = 0, lastX = 0, lastT = 0, moved = 0;
+    let x = 0, target = 0, setW = 0, lastY = window.scrollY;
 
-    const measure = () => {
-      setW = t.scrollWidth / 3;
-      const first = t.children[0] as HTMLElement | undefined;
-      const second = t.children[1] as HTMLElement | undefined;
-      step = first && second ? second.offsetLeft - first.offsetLeft : 0;
-    };
+    const measure = () => { setW = t.scrollWidth / 3; };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(t);
 
     const tick = () => {
-      if (!down) {
-        if (!rm && !hovered) target -= 0.35; // gentle autoplay drift
-        target += vel; // momentum
-        vel *= 0.94;
-        if (Math.abs(vel) < 0.06 && step > 0) {
-          const snap = Math.round(target / step) * step; // soft snap to nearest slide
-          target = lerp(target, snap, 0.045);
-        }
-      }
+      const y = window.scrollY;
+      if (!rm) target -= (y - lastY) * 0.9; // scrolling drives the slide
+      lastY = y;
       x = lerp(x, target, 0.12);
       if (setW > 0) {
         while (x < -setW) { x += setW; target += setW; } // infinite loop wrap
@@ -60,69 +45,14 @@ export function DragCarousel({
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-
-    const onDown = (e: PointerEvent) => {
-      down = true; moved = 0; setDragging(true);
-      startX = e.clientX; startTarget = target; lastX = e.clientX; lastT = performance.now();
-      v.setPointerCapture(e.pointerId);
-    };
-    const onMove = (e: PointerEvent) => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      moved = Math.max(moved, Math.abs(e.clientX - lastX));
-      target = startTarget + dx * 1.15; // drag speed
-      const now = performance.now();
-      vel = ((e.clientX - lastX) / Math.max(1, now - lastT)) * 16 * 0.9;
-      lastX = e.clientX; lastT = now;
-    };
-    const onUp = (e: PointerEvent) => {
-      if (!down) return;
-      down = false; setDragging(false);
-      try { v.releasePointerCapture(e.pointerId); } catch { /* already released */ }
-    };
-    const onEnter = () => { hovered = true; };
-    const onLeave = () => { hovered = false; };
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
-        e.preventDefault();
-        target -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.9;
-      }
-    };
-    const onClick = (e: MouseEvent) => {
-      if (moved > 8) { e.preventDefault(); e.stopPropagation(); } // suppress click after drag
-    };
-
-    v.addEventListener("pointerdown", onDown);
-    v.addEventListener("pointermove", onMove);
-    v.addEventListener("pointerup", onUp);
-    v.addEventListener("pointercancel", onUp);
-    v.addEventListener("pointerenter", onEnter);
-    v.addEventListener("pointerleave", onLeave);
-    v.addEventListener("wheel", onWheel, { passive: false });
-    v.addEventListener("click", onClick, true);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      v.removeEventListener("pointerdown", onDown);
-      v.removeEventListener("pointermove", onMove);
-      v.removeEventListener("pointerup", onUp);
-      v.removeEventListener("pointercancel", onUp);
-      v.removeEventListener("pointerenter", onEnter);
-      v.removeEventListener("pointerleave", onLeave);
-      v.removeEventListener("wheel", onWheel);
-      v.removeEventListener("click", onClick, true);
     };
   }, []);
 
   return (
-    <div
-      ref={view}
-      role="region"
-      aria-label={ariaLabel}
-      data-cursor="Drag"
-      className={`relative select-none overflow-hidden ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
-      style={{ touchAction: "pan-y" }}
-    >
+    <div ref={view} role="region" aria-label={ariaLabel} className="relative select-none overflow-hidden">
       <div ref={track} className="flex w-max items-stretch gap-[2vw] will-change-transform">
         {[0, 1, 2].map((copy) =>
           items.map((c, i) => (

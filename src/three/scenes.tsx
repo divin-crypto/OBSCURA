@@ -115,7 +115,6 @@ function HeroBust() {
   const { viewport } = useThree();
   const fit = THREE.MathUtils.clamp(viewport.width / 5.2, 0.5, 1);
   const ring = useRef<THREE.Mesh>(null);
-  const ring2 = useRef<THREE.Mesh>(null);
   useFrame((s, dt) => {
     if (!g.current) return;
     const t = s.clock.elapsedTime;
@@ -126,7 +125,6 @@ function HeroBust() {
     g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, tx, 3, dt);
     g.current.position.y = THREE.MathUtils.damp(g.current.position.y, (fit < 1 ? 0.35 : -0.15) - scroll * 0.6, 3, dt);
     if (ring.current) { ring.current.rotation.z = t * 0.08; ring.current.rotation.x = 1.15 + Math.sin(t * 0.2) * 0.1 + mouse.y * 0.2; }
-    if (ring2.current) { ring2.current.rotation.z = -t * 0.05; ring2.current.rotation.y = mouse.x * 0.3 + 0.35; }
   });
   return (
     <>
@@ -136,10 +134,6 @@ function HeroBust() {
       <mesh ref={ring} position={[0, 0, -0.5]}>
         <torusGeometry args={[3.1, 0.006, 8, 200]} />
         <meshBasicMaterial color="#f5f5f2" transparent opacity={0.45} />
-      </mesh>
-      <mesh ref={ring2} position={[0, 0, -0.8]}>
-        <icosahedronGeometry args={[3.7, 1]} />
-        <meshBasicMaterial color="#f5f5f2" wireframe transparent opacity={0.07} />
       </mesh>
       <Sparkles count={70} scale={[9, 5, 3]} size={2.2} speed={0.25} opacity={0.6} color="#ffffff" />
     </>
