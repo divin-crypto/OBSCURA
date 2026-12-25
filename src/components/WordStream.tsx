@@ -18,7 +18,7 @@ export function WordStream() {
 
   return (
     <section className="overflow-hidden border-t border-white/10 px-[3vw] py-[14vh] text-center">
-      <FadeUp className="label text-concrete">( Every project starts somewhere )</FadeUp>
+      
       <div className="mx-auto mt-8 max-w-5xl text-[clamp(2rem,6vw,6.8rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-bone">
         <span className="sr-only">Your next project starts with a question.</span>
         <span aria-hidden="true">

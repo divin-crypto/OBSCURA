@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "../lib/router";
 import { TEAM, STUDIO } from "../lib/data";
 import { img, models } from "../lib/assets";
-import { Arrow, FadeUp, KineticWord, Marquee, Picture, ScrollWords, SectionLabel, Split } from "../components/ui";
+import { Arrow, FadeUp, KineticWord, Marquee, Picture, ScrollWords,  Split } from "../components/ui";
 import { ModelStage, type Variant } from "../three/scenes";
 import { NumbersBand } from "../components/Odometer";
 
@@ -34,10 +34,10 @@ function Installation() {
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-[3vw] pt-[12vh]">
         <div className="flex items-start justify-between">
           <div>
-            <SectionLabel n="02">The installation</SectionLabel>
+            
             <h2 className="display mt-4 text-[clamp(2.6rem,6vw,7rem)]">Walk around<br />the idea.</h2>
           </div>
-          <div className="label hidden text-right text-concrete md:block">Drag to orbit<br />Select a sculpture</div>
+          
         </div>
         <div className="pointer-events-auto flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div role="tablist" aria-label="Sculptures" className="flex flex-wrap gap-x-6 gap-y-1 md:flex-col md:gap-0">
@@ -76,7 +76,7 @@ export default function Studio() {
   return (
     <main>
       <section className="relative px-[3vw] pb-[8vh] pt-[22vh]">
-        <FadeUp delay={0.5} className="label mb-6 flex justify-between text-concrete"><span>( The studio )</span><span>London — Est. 2019</span></FadeUp>
+        
         <h1 className="display text-[clamp(5rem,26vw,30rem)] leading-[0.82]">
           <Split text="Studio" as="span" className="block" delay={0.4} stagger={0.1} />
         </h1>
@@ -91,7 +91,7 @@ export default function Studio() {
       </section>
 
       <section className="px-[3vw] py-[16vh]">
-        <SectionLabel n="01">Philosophy</SectionLabel>
+        
         <ScrollWords
           className="mt-[6vh] text-[clamp(2rem,5.6vw,6.8rem)] font-semibold leading-[1] tracking-[-0.04em]"
           text="Typography attracts attention. Photography creates emotion. 3D creates discovery. Together, they create memory."
@@ -103,7 +103,7 @@ export default function Studio() {
       <NumbersBand />
 
       <section className="bg-bone px-[3vw] py-[14vh] text-obsidian">
-        <SectionLabel n="03">Principles</SectionLabel>
+        
         <div className="mt-[8vh] grid gap-x-[3vw] gap-y-14 md:grid-cols-2">
           {PRINCIPLES.map((p, i) => (
             <FadeUp key={p.n} delay={(i % 2) * 0.1} className="border-t border-obsidian/30 pt-6">
@@ -120,7 +120,7 @@ export default function Studio() {
       <section className="px-[3vw] py-[14vh]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionLabel n="04">People</SectionLabel>
+            
             <Split text="The team." as="h2" className="display mt-6 text-[clamp(3.5rem,10vw,11rem)]" />
           </div>
           <FadeUp className="max-w-sm text-[15px] leading-relaxed text-bone/70">Six of twelve. Strategists, directors and makers who care more about the last 5% than the first 95%.</FadeUp>
@@ -152,7 +152,7 @@ export default function Studio() {
       <section className="overflow-hidden border-t border-white/10 px-[3vw] py-[14vh]">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <SectionLabel n="05">Find us</SectionLabel>
+            
             <address className="mt-8 not-italic text-[clamp(1.2rem,1.8vw,1.8rem)] leading-snug">
               {STUDIO.address.map((a) => <div key={a}>{a}</div>)}
               <a href={`mailto:${STUDIO.email}`} className="link-underline mt-6 block text-bone/70">{STUDIO.email}</a>
@@ -161,7 +161,7 @@ export default function Studio() {
           </div>
           <div className="md:col-span-8">
             <KineticWord text="LONDON" className="display flex justify-end text-[clamp(5rem,20vw,24rem)] leading-[0.84]" amp={120} />
-            <div className="label mt-4 flex justify-end gap-8 text-concrete"><span>51.5265° N</span><span>0.0786° W</span></div>
+            
           </div>
         </div>
       </section>

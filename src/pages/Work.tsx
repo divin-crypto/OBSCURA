@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link } from "../lib/router";
 import { CATEGORIES, PROJECTS, type Category, type Project } from "../lib/data";
-import { Arrow, FadeUp, Marquee, Picture, Split } from "../components/ui";
+import { Arrow,  Marquee, Picture, Split } from "../components/ui";
 import { ArchiveTrail } from "../components/ImageTrail";
 import { ArcCarousel } from "../components/ArcCarousel";
 
@@ -71,7 +71,7 @@ export default function Work() {
   return (
     <main>
       <section className="relative px-[3vw] pb-[6vh] pt-[22vh]">
-        <FadeUp delay={0.5} className="label mb-6 flex justify-between text-concrete"><span>( Index — {String(PROJECTS.length).padStart(2, "0")} projects )</span><span>2024 — 2026</span></FadeUp>
+
         <h1 className="display text-[clamp(5rem,23vw,28rem)] leading-[0.82]">
           <Split text="Work" as="span" className="inline-block" delay={0.4} />
           <span className="outline-text ml-[2vw] inline-block"><Split text={`(${String(PROJECTS.length).padStart(2, "0")})`} as="span" delay={0.55} /></span>

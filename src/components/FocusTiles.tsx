@@ -20,12 +20,9 @@ export function Fragments() {
     <section className="px-[3vw] py-[14vh]" onMouseLeave={() => setActive(null)}>
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <span className="label block" aria-hidden="true">&nbsp;</span>
+          
           <Split text="Studies from the archive." as="h2" className="display mt-6 text-[clamp(2.8rem,7.5vw,8.5rem)]" />
         </div>
-        <FadeUp className="label max-w-[16rem] text-concrete">
-          &nbsp;
-        </FadeUp>
       </div>
       <div className="mt-[8vh] grid grid-cols-2 gap-[2vw] md:grid-cols-3">
         {TILES.map((t, i) => {
@@ -45,7 +42,7 @@ export function Fragments() {
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Picture src={t.src} alt={t.cap} aspect="4/5" className="w-full" parallax={5} />
-                <figcaption className="label absolute bottom-3 left-3 text-bone mix-blend-difference">{t.cap}</figcaption>
+                
               </motion.figure>
             </FadeUp>
           );

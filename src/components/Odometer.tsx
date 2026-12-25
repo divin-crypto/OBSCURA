@@ -49,7 +49,7 @@ const STATS = [
 export function NumbersBand() {
   return (
     <section className="border-y border-white/10 px-[3vw] py-[10vh]">
-      <FadeUp className="label mb-[6vh] text-concrete">( Studio in numbers — counted live )</FadeUp>
+      
       <div className="grid grid-cols-2 gap-y-12 md:grid-cols-5">
         {STATS.map((s, i) => (
           <FadeUp key={s.l} delay={i * 0.08} className={i > 0 ? "md:border-l md:border-white/10 md:pl-[2vw]" : ""}>

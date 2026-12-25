@@ -1,5 +1,5 @@
 import { Link } from "../lib/router";
-import { Arrow, FadeUp, Split } from "./ui";
+import { Arrow,  Split } from "./ui";
 
 const PLANS = [
   {
@@ -37,10 +37,10 @@ export function Engagements() {
     <section className="relative px-[3vw] pb-[4vh] pt-[12vh]">
       <div className="mb-[8vh] flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <div className="label text-concrete">( Engagements )</div>
+          
           <Split text="Three ways to work together." as="h2" className="display mt-6 max-w-4xl text-[clamp(2.6rem,6.5vw,7.5rem)]" />
         </div>
-        <FadeUp className="label max-w-[15rem] text-concrete">Scroll — the decks stack. Pick the shape that fits your ambition.</FadeUp>
+        
       </div>
       <div>
         {PLANS.map((p, i) => (

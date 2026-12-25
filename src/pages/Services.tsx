@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Link } from "../lib/router";
 import { SERVICES } from "../lib/data";
 import { vid } from "../lib/assets";
-import { Arrow, FadeUp, Marquee, Picture, SectionLabel, Split, Video } from "../components/ui";
+import { Arrow, FadeUp, Marquee, Picture,  Split, Video } from "../components/ui";
 import { Engagements } from "../components/StackingCards";
 
 const CLIENT_TYPES = [
@@ -21,7 +21,7 @@ export default function Services() {
         <div className="absolute inset-0 opacity-45"><Video src={vid.ink} /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-obsidian/70" />
         <div className="relative">
-          <FadeUp delay={0.5} className="label mb-6 text-concrete">( Services — 07 disciplines, one studio )</FadeUp>
+          
           <h1 className="display text-[clamp(4.5rem,20vw,24rem)] leading-[0.82]">
             <Split text="Services" as="span" className="block" delay={0.4} stagger={0.1} />
           </h1>
@@ -32,7 +32,7 @@ export default function Services() {
       </section>
 
       <section className="px-[3vw] py-[12vh]">
-        <SectionLabel n="01">What we do</SectionLabel>
+        
         <div className="mt-[6vh] border-t border-white/15">
           {SERVICES.map((s, i) => {
             const isOpen = open === i;
@@ -88,7 +88,7 @@ export default function Services() {
       </section>
 
       <section className="bg-bone px-[3vw] py-[14vh] text-obsidian">
-        <SectionLabel n="02">Who we work with</SectionLabel>
+        
         <Split text="Every kind of ambition." as="h2" className="display mt-6 text-[clamp(3rem,9vw,10rem)]" />
         <div className="mt-[8vh] grid border-l border-t border-obsidian/20 sm:grid-cols-2 lg:grid-cols-4">
           {CLIENT_TYPES.map((c) => (
@@ -104,14 +104,14 @@ export default function Services() {
       <Engagements />
 
       <section className="py-[10vh]">
-        <div className="label mb-6 px-[3vw] text-concrete">Our toolbox</div>
+        
         <Marquee items={["Figma", "Three.js", "GSAP", "React", "Blender", "After Effects", "Houdini", "Webflow", "Shopify", "Unreal", "Cinema 4D", "Next.js"]} className="display text-[clamp(3rem,8vw,9rem)]" itemClass="outline-text" speed={55} />
       </section>
 
       <section className="grid gap-[3vw] px-[3vw] pb-[14vh] md:grid-cols-12">
         <Picture src={SERVICES[3].image} aspect="4/5" className="md:col-span-4" />
         <div className="flex flex-col justify-end md:col-span-6 md:col-start-7">
-          <SectionLabel n="03">Engagement</SectionLabel>
+          
           <Split text="Project, sprint or long-term partnership." as="h2" className="display mt-6 text-[clamp(2.4rem,5.6vw,6.4rem)]" />
           <FadeUp className="mt-6 max-w-md text-[15px] leading-relaxed text-bone/70">
             Fixed-scope projects, two-week design sprints or an embedded retainer — we shape the model around your goals, timeline and budget.

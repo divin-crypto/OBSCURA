@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "../lib/router";
 import { PROJECTS } from "../lib/data";
-import { FadeUp, SectionLabel, Split } from "./ui";
+import {   Split } from "./ui";
 import { reducedMotion } from "../lib/lenis";
 
 const N = PROJECTS.length;
@@ -125,10 +125,10 @@ export function ArcCarousel() {
     <section className="overflow-hidden border-t border-white/10 py-[12vh]">
       <div className="flex flex-col justify-between gap-6 px-[3vw] md:flex-row md:items-end">
         <div>
-          <SectionLabel n="02">The orbit</SectionLabel>
+          
           <Split text="Everything, in the round." as="h2" className="display mt-6 text-[clamp(2.8rem,7vw,8rem)]" />
         </div>
-        <FadeUp className="label max-w-[15rem] text-concrete">Drag the wheel ↔ or use ← → keys. Seven projects, one orbit.</FadeUp>
+        
       </div>
       <div
         ref={box}
