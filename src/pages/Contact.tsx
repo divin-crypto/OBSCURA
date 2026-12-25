@@ -1,9 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { STUDIO } from "../lib/data";
 import { img } from "../lib/assets";
 import { Arrow, FadeUp, Magnetic, Split } from "../components/ui";
-import { ChromeBlob } from "../three/scenes";
+import { ChromeBlob, FigureStage } from "../three/scenes";
 import { BookingCountdown } from "../components/Countdown";
 import { DepthStack } from "../components/DepthStack";
 
@@ -13,7 +12,7 @@ const TIMES = ["ASAP", "1–3 months", "3–6 months", "Flexible"];
 
 function Chip({ active, onClick, children, type = "button" }: { active: boolean; onClick: () => void; children: ReactNode; type?: "button" }) {
   return (
-    <button type={type} aria-pressed={active} onClick={onClick} className={`label rounded-full border px-4 py-2.5 transition-all duration-300 ${active ? "border-bone bg-bone text-obsidian" : "border-white/25 text-bone/70 hover:border-bone hover:text-bone"}`}>
+    <button type={type} aria-pressed={active} onClick={onClick} className={`label rounded-full border px-4 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:-skew-x-6 active:scale-95 ${active ? "border-bone bg-bone text-obsidian" : "border-white/25 text-bone/70 hover:border-bone hover:text-bone"}`}>
       {children}
     </button>
   );
@@ -35,6 +34,13 @@ export default function Contact() {
   const [budget, setBudget] = useState("");
   const [time, setTime] = useState("");
   const [sent, setSent] = useState(false);
+  const [text, setText] = useState(0);
+  const done = text + (types.length ? 1 : 0) + (budget ? 1 : 0) + (time ? 1 : 0);
+  const pct = Math.round((Math.min(6, done) / 6) * 100);
+  const countText = (f: HTMLFormElement) => {
+    const n = ["name", "email", "message"].filter((k) => ((f.elements.namedItem(k) as HTMLInputElement | null)?.value ?? "").trim() !== "").length;
+    setText(n);
+  };
   const toggle = (t: string) => setTypes((a) => (a.includes(t) ? a.filter((x) => x !== t) : [...a, t]));
   const submit = (e: FormEvent) => { e.preventDefault(); setSent(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
@@ -58,24 +64,8 @@ export default function Contact() {
         <div className="grid gap-[6vw] lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-[14vh]">
-              <FadeUp className="space-y-10">
-                <div>
-                  <div className="label mb-3 text-concrete">New business</div>
-                  <a href={`mailto:${STUDIO.email}`} className="link-underline text-[clamp(1.3rem,2vw,2rem)]">{STUDIO.email}</a>
-                </div>
-                <div>
-                  <div className="label mb-3 text-concrete">Call</div>
-                  <a href={`tel:${STUDIO.phone.replace(/\s/g, "")}`} className="link-underline text-xl">{STUDIO.phone}</a>
-                </div>
-                <div>
-                  <div className="label mb-3 text-concrete">Studio</div>
-                  {STUDIO.address.map((a) => <div key={a} className="text-lg text-bone/80">{a}</div>)}
-                </div>
-                <div>
-                  <div className="label mb-3 text-concrete">Social</div>
-                  <div className="flex flex-wrap gap-x-5 gap-y-2">{STUDIO.socials.map((s) => <a key={s.label} href={s.href} className="link-underline">{s.label}</a>)}</div>
-                </div>
-                <div className="label text-concrete">We reply to every enquiry within<br /><span className="text-bone">one working day.</span></div>
+              <FadeUp className="relative aspect-[4/5] w-full">
+                <FigureStage fallback={<img src={img.port4} alt="" className="bw absolute inset-0 h-full w-full object-cover opacity-60" />} />
               </FadeUp>
             </div>
           </aside>
@@ -90,7 +80,11 @@ export default function Contact() {
                   <button onClick={() => { setSent(false); setTypes([]); setBudget(""); setTime(""); }} className="label link-underline mt-10 self-start">Send another brief</button>
                 </motion.div>
               ) : (
-                <motion.form key="form" onSubmit={submit} exit={{ opacity: 0, y: -20 }} className="space-y-14" aria-label="Project enquiry">
+                <motion.form key="form" onSubmit={submit} exit={{ opacity: 0, y: -20 }} className="space-y-14" aria-label="Project enquiry" onChange={(e) => countText(e.currentTarget)}>
+                  <div className="flex items-center gap-5">
+                    <span className="label shrink-0 text-concrete">Brief {String(Math.min(6, done)).padStart(2, "0")} / 06</span>
+                    <div className="h-px flex-1 overflow-hidden bg-white/15"><motion.div className="h-px bg-bone" animate={{ width: `${pct}%` }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} /></div>
+                  </div>
                   <Field n="01" label="About you">
                     <div className="grid gap-8 md:grid-cols-2">
                       <label className="block"><span className="sr-only">Name</span><input required name="name" autoComplete="name" placeholder="Your name *" className={input} /></label>
