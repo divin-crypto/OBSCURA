@@ -6,10 +6,9 @@ import { Link, useRouter } from "../lib/router";
 import { PROJECTS, PROCESS, SERVICES, CLIENTS, type Project } from "../lib/data";
 import { img, vid } from "../lib/assets";
 import { Arrow, FadeUp, KineticWord, Magnetic, Marquee, Picture, ScrollWords,  Split, Video } from "../components/ui";
-import { ChromeBlob, HeroScene } from "../three/scenes";
+import { ChromeBlob, HeroScene, LiquidMetal } from "../three/scenes";
 import { ArchiveCarousel } from "../components/DragCarousel";
 import CrossoverText from "../components/CrossoverText";
-import { Fragments } from "../components/FocusTiles";
 import { WordStream } from "../components/WordStream";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,7 +20,7 @@ function Hero() {
   return (
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
       {/* oversized agency name */}
-      <div className="absolute inset-x-0 bottom-[9vh] flex select-none justify-center overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-x-0 bottom-[9vh] z-[1] flex select-none justify-center overflow-hidden" aria-hidden="true">
         <div className="display flex text-[27.5vw] leading-[0.84] text-bone">
           {letters.map((l, i) => (
             <span key={i} className="inline-block overflow-hidden">
@@ -38,6 +37,11 @@ function Hero() {
         </div>
       </div>
       <h1 className="sr-only">Obscura — creative and digital design agency</h1>
+
+      {/* liquid metal backdrop — reacts to the cursor */}
+      <div className="absolute inset-0 z-0">
+        <LiquidMetal fallback={<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#2a2a2a_0%,#050505_70%)]" />} />
+      </div>
 
       {/* 3D sculpture */}
       <motion.div
@@ -399,7 +403,6 @@ export default function Home() {
       <Process />
       <ArchiveCarousel />
       <Clients />
-      <Fragments />
       <WordStream />
       <div className="px-[3vw] pt-[10vh] text-center">
         <Magnetic><Link to="/work" className="label inline-flex rounded-full border border-white/40 px-8 py-4 transition-colors hover:bg-bone hover:text-obsidian">Explore all work →</Link></Magnetic>
