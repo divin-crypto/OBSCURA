@@ -3,3 +3,6 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+# uploaded real work (large videos stay out of git)
+uploads/

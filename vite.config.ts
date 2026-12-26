@@ -14,6 +14,11 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     allowedHosts: true,
+    // the browser only talks to Vite; Vite forwards uploads and media to the Python server
+    proxy: {
+      "/api": { target: "http://127.0.0.1:8000", changeOrigin: true },
+      "/uploads": { target: "http://127.0.0.1:8000", changeOrigin: true },
+    },
   },
   resolve: {
     alias: {
