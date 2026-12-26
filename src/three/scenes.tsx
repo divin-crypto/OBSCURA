@@ -54,11 +54,13 @@ export function StudioEnv() {
   );
 }
 
-export type Variant = "chrome" | "obsidian" | "ceramic" | "wire";
+export type Variant = "chrome" | "silver" | "obsidian" | "ceramic" | "wire";
 const makeMat = (v: Variant): THREE.Material => {
   switch (v) {
     case "obsidian":
       return new THREE.MeshPhysicalMaterial({ color: "#0b0b0b", metalness: 0.85, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.3 });
+    case "silver":
+      return new THREE.MeshStandardMaterial({ color: "#e4e7ee", metalness: 1, roughness: 0.2, envMapIntensity: 2.4 });
     case "ceramic":
       return new THREE.MeshPhysicalMaterial({ color: "#ecebe6", metalness: 0, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.2, envMapIntensity: 1 });
     case "wire":
@@ -259,14 +261,20 @@ function FigureRig() {
   });
   return (
     <group ref={g}>
-      <Model url={models.soldier} variant="chrome" height={3.4} play />
+      <group rotation-x={-Math.PI / 2}>
+        <Model url={models.soldier} variant="silver" height={2.0} play />
+      </group>
     </group>
   );
 }
 export function FigureStage({ fallback }: { fallback: ReactNode }) {
   return (
-    <SafeCanvas fallback={fallback} camera={{ position: [0, 0.6, 11], fov: 30 }}>
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0.2, 14], fov: 30 }}>
       <StudioEnv />
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[2, 3, 5]} intensity={2.4} color="#ffffff" />
+      <pointLight position={[-3, 2, 2]} intensity={40} color="#cfd8ff" />
+      <pointLight position={[3, -1, 2]} intensity={18} color="#ffffff" />
       <Float speed={1.2} rotationIntensity={0.05} floatIntensity={0.35}>
         <FigureRig />
       </Float>
