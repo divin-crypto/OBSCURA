@@ -1,6 +1,6 @@
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, Sparkles, useGLTF, OrbitControls, MeshDistortMaterial, Float, useAnimations } from "@react-three/drei";
+import { Environment, Lightformer, Sparkles, useGLTF, OrbitControls, MeshDistortMaterial, Float, useAnimations, Center } from "@react-three/drei";
 import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { models } from "../lib/assets";
@@ -253,23 +253,41 @@ export function LiquidMetal({ fallback }: { fallback: ReactNode }) {
 
 /* ------------------------- CHROME FIGURE (CONTACT) ------------------------- */
 function FigureRig() {
-  const g = useRef<THREE.Group>(null);
+  const gltf = useGLTF(models.soldier);
+  const outer = useRef<THREE.Group>(null);
+  const mat = useMemo(() => makeMat("silver"), []);
+  const obj = useMemo(() => {
+    const c = cloneSkinned(gltf.scene) as THREE.Object3D;
+    c.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) { m.material = mat; m.frustumCulled = false; }
+    });
+    return c;
+  }, [gltf, mat]);
+  const { actions, names } = useAnimations(gltf.animations, outer);
+  useEffect(() => {
+    const clip = names.includes("Idle") ? "Idle" : names[0];
+    if (clip) actions[clip]?.reset().play();
+  }, [actions, names]);
   useFrame((s, dt) => {
-    if (!g.current) return;
+    if (!outer.current) return;
     const t = s.clock.elapsedTime;
-    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, mouse.x * 0.6 + Math.sin(t * 0.4) * 0.2, 3, dt);
+    outer.current.rotation.y = THREE.MathUtils.damp(outer.current.rotation.y, mouse.x * 0.6 + Math.sin(t * 0.4) * 0.2, 3, dt);
   });
+  // Center recentres the real geometry; the scale is fixed so the figure fills about 80% of the frame.
   return (
-    <group ref={g}>
-      <group rotation-x={-Math.PI / 2}>
-        <Model url={models.soldier} variant="silver" height={2.0} play />
+    <Center>
+      <group ref={outer} scale={3.4}>
+        <group rotation-x={-Math.PI / 2}>
+          <primitive object={obj} />
+        </group>
       </group>
-    </group>
+    </Center>
   );
 }
 export function FigureStage({ fallback }: { fallback: ReactNode }) {
   return (
-    <SafeCanvas fallback={fallback} camera={{ position: [0, 0.2, 14], fov: 30 }}>
+    <SafeCanvas fallback={fallback} camera={{ position: [0, 0.2, 12], fov: 30 }}>
       <StudioEnv />
       <ambientLight intensity={0.5} />
       <directionalLight position={[2, 3, 5]} intensity={2.4} color="#ffffff" />
