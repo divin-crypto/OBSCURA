@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { img } from "../lib/assets";
 import { Arrow, FadeUp, Magnetic, Split } from "../components/ui";
 import { motion as m } from "motion/react";
-import { FigureStage } from "../three/scenes";
+import { ChromeBlob, FigureStage } from "../three/scenes";
 import { BookingCountdown } from "../components/Countdown";
 import { DepthStack } from "../components/DepthStack";
 
@@ -64,6 +64,9 @@ export default function Contact() {
   return (
     <main>
       <section className="relative min-h-[80svh] overflow-hidden px-[3vw] pb-[6vh] pt-[22vh]">
+        <div className="absolute inset-y-0 right-[-10vw] w-[70vw] opacity-90" data-cursor="Touch">
+          <ChromeBlob strong fallback={<img src={img.tex1} alt="" className="bw absolute inset-0 h-full w-full object-cover opacity-50" />} />
+        </div>
         <div className="relative">
           
           <h1 className="display text-[clamp(4.2rem,16.5vw,20rem)] leading-[0.84] mix-blend-difference">
