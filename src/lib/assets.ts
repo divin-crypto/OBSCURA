@@ -32,7 +32,6 @@ import bust from "../assets/models/bust.glb?url";
 import nefertiti from "../assets/models/nefertiti.glb?url";
 import head from "../assets/models/head.glb?url";
 import horse from "../assets/models/horse.glb?url";
-import soldier from "../assets/models/soldier.glb?url";
 
 export const img = {
   arch1, arch2, arch3, arch4, arch5, arch6, arch7, arch8,
@@ -41,4 +40,4 @@ export const img = {
   studio1, studio2, studio3, studio4,
 };
 export const vid = { smoke, ink, city, swirl };
-export const models = { bust, nefertiti, head, horse, soldier };
+export const models = { bust, nefertiti, head, horse };

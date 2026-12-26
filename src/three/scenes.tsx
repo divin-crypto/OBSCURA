@@ -1,6 +1,6 @@
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, Sparkles, useGLTF, OrbitControls, MeshDistortMaterial, Float, useAnimations, Center } from "@react-three/drei";
+import { Environment, Lightformer, Sparkles, useGLTF, OrbitControls, MeshDistortMaterial, Float, useAnimations } from "@react-three/drei";
 import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { models } from "../lib/assets";
@@ -253,36 +253,35 @@ export function LiquidMetal({ fallback }: { fallback: ReactNode }) {
 
 /* ------------------------- CHROME FIGURE (CONTACT) ------------------------- */
 function FigureRig() {
-  const gltf = useGLTF(models.soldier);
   const outer = useRef<THREE.Group>(null);
-  const mat = useMemo(() => makeMat("silver"), []);
-  const obj = useMemo(() => {
-    const c = cloneSkinned(gltf.scene) as THREE.Object3D;
-    c.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.isMesh) { m.material = mat; m.frustumCulled = false; }
-    });
-    return c;
-  }, [gltf, mat]);
-  const { actions, names } = useAnimations(gltf.animations, outer);
-  useEffect(() => {
-    const clip = names.includes("Idle") ? "Idle" : names[0];
-    if (clip) actions[clip]?.reset().play();
-  }, [actions, names]);
+  // Original silver form built in code: a flowing spine, arms and head, one shared chrome material.
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e4e7ee", metalness: 1, roughness: 0.18, envMapIntensity: 2.4 }), []);
+  const parts = useMemo(() => {
+    const limb = (pts: [number, number, number][], r: number) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), 64, r, 16, false);
+    return {
+      spine: limb([[0, -1.5, 0], [0.32, -0.7, 0.12], [-0.22, 0.1, -0.06], [0.18, 0.8, 0.08], [0, 1.25, 0]], 0.17),
+      armL: limb([[0.05, 0.9, 0], [0.55, 0.75, 0.2], [0.95, 0.35, 0.45], [1.2, 0.05, 0.6]], 0.085),
+      armR: limb([[-0.05, 0.9, 0], [-0.55, 0.75, -0.2], [-0.95, 0.35, -0.45], [-1.2, 0.05, -0.6]], 0.085),
+      legL: limb([[0, -1.5, 0], [0.22, -2.4, 0.15], [0.35, -3.1, 0.1]], 0.12),
+      legR: limb([[0, -1.5, 0], [-0.22, -2.4, -0.15], [-0.35, -3.1, -0.1]], 0.12),
+    };
+  }, []);
   useFrame((s, dt) => {
     if (!outer.current) return;
     const t = s.clock.elapsedTime;
-    outer.current.rotation.y = THREE.MathUtils.damp(outer.current.rotation.y, mouse.x * 0.6 + Math.sin(t * 0.4) * 0.2, 3, dt);
+    outer.current.rotation.y = THREE.MathUtils.damp(outer.current.rotation.y, mouse.x * 0.6 + Math.sin(t * 0.4) * 0.3, 3, dt);
+    outer.current.position.y = Math.sin(t * 0.9) * 0.06;
+    outer.current.rotation.z = Math.sin(t * 0.7) * 0.04;
   });
-  // Center recentres the real geometry; the scale is fixed so the figure fills about 80% of the frame.
   return (
-    <Center>
-      <group ref={outer} scale={3.4}>
-        <group rotation-x={-Math.PI / 2}>
-          <primitive object={obj} />
-        </group>
-      </group>
-    </Center>
+    <group ref={outer} scale={0.85} position={[0, 0.5, 0]}>
+      <mesh geometry={parts.spine} material={mat} />
+      <mesh geometry={parts.armL} material={mat} />
+      <mesh geometry={parts.armR} material={mat} />
+      <mesh geometry={parts.legL} material={mat} />
+      <mesh geometry={parts.legR} material={mat} />
+      <mesh position={[0, 1.6, 0]} material={mat}><sphereGeometry args={[0.3, 40, 40]} /></mesh>
+    </group>
   );
 }
 export function FigureStage({ fallback }: { fallback: ReactNode }) {
