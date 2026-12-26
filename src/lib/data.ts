@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [img.arch2, img.arch5, img.arch8, img.tex2],
     credits: [
-      { role: "Creative direction", name: "Ines Varga" },
+      { role: "Creative direction", name: "Divin" },
       { role: "Design lead", name: "Tomás Rey" },
       { role: "WebGL", name: "Kaito Mori" },
       { role: "Sound", name: "Aurelia North" },
@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [img.port2, img.port1, img.tex3, img.port6],
     credits: [
-      { role: "Art direction", name: "Ines Varga" },
+      { role: "Art direction", name: "Divin" },
       { role: "Motion", name: "Dara Okafor" },
       { role: "Type design", name: "Leo Brandt" },
     ],
@@ -176,7 +176,7 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [img.port7, img.port2, img.port6, img.studio4],
     credits: [
-      { role: "Art direction", name: "Ines Varga" },
+      { role: "Art direction", name: "Divin" },
       { role: "Campaign strategy", name: "Noor Haddad" },
       { role: "Retouching", name: "Mina Sol" },
     ],
@@ -302,12 +302,8 @@ export const PROCESS = [
 ];
 
 export const TEAM = [
-  { name: "Ines Varga", role: "Founder · Creative Director", image: img.port2 },
-  { name: "Tomás Rey", role: "Design Director", image: img.port7 },
-  { name: "Kaito Mori", role: "Creative Technologist", image: img.port3 },
-  { name: "Mina Sol", role: "3D Artist", image: img.port4 },
-  { name: "Dara Okafor", role: "Motion Lead", image: img.port6 },
-  { name: "Noor Haddad", role: "Head of Strategy", image: img.port5 },
+  { name: "Divin", role: "Designer", image: img.port2 }, // placeholder photo until real ones are uploaded
+  { name: "Niyomungeri Roberto", role: "Developer", image: img.port3 }, // placeholder photo
 ];
 
 export const CLIENTS = ["Brut Biennale", "Lumen Records", "Atlas Watch Co.", "Silent House", "Vesper Atelier", "Alloy Mobility", "Ember Festival", "Northwind Capital", "Halcyon Audio", "Maison Kessler"];

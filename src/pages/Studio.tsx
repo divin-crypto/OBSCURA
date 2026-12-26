@@ -123,7 +123,7 @@ export default function Studio() {
             
             <Split text="The team." as="h2" className="display mt-6 text-[clamp(3.5rem,10vw,11rem)]" />
           </div>
-          <FadeUp className="max-w-sm text-[15px] leading-relaxed text-bone/70">Six of twelve. Strategists, directors and makers who care more about the last 5% than the first 95%.</FadeUp>
+          <FadeUp className="max-w-sm text-[15px] leading-relaxed text-bone/70">Two of us. A designer and a developer who care more about the last 5% than the first 95%.</FadeUp>
         </div>
         <div className="mt-[8vh] grid grid-cols-2 gap-x-[2vw] gap-y-[6vh] md:grid-cols-3">
           {TEAM.map((m, i) => (
