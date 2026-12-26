@@ -116,7 +116,6 @@ function HeroBust() {
   const g = useRef<THREE.Group>(null);
   const { viewport } = useThree();
   const fit = THREE.MathUtils.clamp(viewport.width / 5.2, 0.5, 1);
-  const ring = useRef<THREE.Mesh>(null);
   useFrame((s, dt) => {
     if (!g.current) return;
     const t = s.clock.elapsedTime;
@@ -126,17 +125,12 @@ function HeroBust() {
     g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, ty, 3, dt);
     g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, tx, 3, dt);
     g.current.position.y = THREE.MathUtils.damp(g.current.position.y, (fit < 1 ? 0.35 : -0.15) - scroll * 0.6, 3, dt);
-    if (ring.current) { ring.current.rotation.z = t * 0.08; ring.current.rotation.x = 1.15 + Math.sin(t * 0.2) * 0.1 + mouse.y * 0.2; }
   });
   return (
     <>
       <group ref={g} scale={fit}>
         <Model url={models.bust} variant="chrome" height={3.5} rotationY={Math.PI} />
       </group>
-      <mesh ref={ring} position={[0, 0, -0.5]}>
-        <torusGeometry args={[3.1, 0.006, 8, 200]} />
-        <meshBasicMaterial color="#f5f5f2" transparent opacity={0.45} />
-      </mesh>
       <Sparkles count={70} scale={[9, 5, 3]} size={2.2} speed={0.25} opacity={0.6} color="#ffffff" />
     </>
   );
