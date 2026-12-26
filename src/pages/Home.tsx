@@ -6,7 +6,7 @@ import { Link, useRouter } from "../lib/router";
 import { PROJECTS, PROCESS, SERVICES, CLIENTS, type Project } from "../lib/data";
 import { img, vid } from "../lib/assets";
 import { Arrow, FadeUp, KineticWord, Magnetic, Marquee, Picture, ScrollWords,  Split, Video } from "../components/ui";
-import { ChromeBlob, HeroScene, LiquidMetal } from "../three/scenes";
+import { ChromeBlob, HeroScene } from "../three/scenes";
 import { ArchiveCarousel } from "../components/DragCarousel";
 import CrossoverText from "../components/CrossoverText";
 import { WordStream } from "../components/WordStream";
@@ -37,11 +37,6 @@ function Hero() {
         </div>
       </div>
       <h1 className="sr-only">Obscura — creative and digital design agency</h1>
-
-      {/* liquid metal backdrop — reacts to the cursor */}
-      <div className="absolute inset-0 z-0">
-        <LiquidMetal fallback={<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#2a2a2a_0%,#050505_70%)]" />} />
-      </div>
 
       {/* 3D sculpture */}
       <motion.div
